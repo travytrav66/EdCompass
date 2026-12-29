@@ -12,52 +12,47 @@
     @include hover { color: $brand; background-size: 100% 1px; }
   }
 
-  &__top {
+  &__main {
     display: grid;
-    gap: 2rem;
-    padding-block: 4rem 2.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 1.5rem;
+    padding-block: 4rem 3rem;
+
+    h2 { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; color: $brand; }
+    ul { display: grid; gap: .25rem; }
+    li a { display: inline-block; padding-block: .25rem; }
+    address { font-style: normal; }
   }
 
+  &__brand, &__brands { grid-column: 1 / -1; }
   &__brand img { width: 150px; margin-bottom: 1rem; }
-  &__brand p { max-width: 22rem; margin: 0; }
-
-  &__nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1.75rem;
-    a { display: inline-block; padding-block: .25rem; font-family: $font-display; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-  }
-
-  &__contact { font-style: normal; }
-  &__phone {
-    display: table;
-    margin-bottom: .5rem;
-    font-family: $font-display;
-    font-size: 1.75rem;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-  }
+  &__brand p { max-width: 20rem; margin: 0; }
+  &__brands ul { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  &__phone { display: table; margin-block: .25rem .375rem; }
 
   &__legal {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: .5rem 1.5rem;
-    padding-block: 1.5rem 2rem;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding-block: 1.25rem 1.75rem;
     border-top: 1px solid rgba($paper, .15);
-    font-size: .875rem;
-
+    font-size: .9375rem;
     p { margin: 0; }
   }
 
-  @include from($bp-md) {
-    &__top { grid-template-columns: 1fr auto; align-items: end; }
-    &__contact { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
-    &__phone { margin-left: auto; font-size: 2.25rem; }
+  &__to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin-left: auto;
+    svg { width: 1.125rem; transition: translate .35s $ease-spring; }
+    @include hover { svg { translate: 0 -4px; } }
   }
 
   @include from($bp-lg) {
-    &__top { padding-block: 6rem 3.5rem; }
+    &__main { grid-template-columns: 1.3fr 2.2fr .8fr 1.2fr; gap: 3rem; padding-block: 5.5rem 4rem; }
+    &__brand, &__brands { grid-column: auto; }
+    &__brands ul { grid-template-rows: repeat(5, auto); grid-auto-flow: column; } // reads down each column
   }
 }

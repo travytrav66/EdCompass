@@ -1,0 +1,136 @@
+// Shared by A, B and C. --w is set per logo so they all look about the same size
+.brand-cols, .brand-list, .brand-tabs {
+  a { color: $muted; text-decoration: none; }
+  .logo { display: flex; align-items: center; }
+  .logo img { display: block; width: var(--w); max-width: 100%; height: auto; }
+  .who { line-height: 1.35; }
+  a > svg { width: 1.5rem; color: $ink; transition: translate .35s $ease-spring; }
+}
+
+// A: a column per field, lined up under the four hero panels
+.brand-cols {
+  display: grid;
+  gap: 2.5rem 1.25rem;
+
+  h3 { margin: 0; padding-top: 1rem; border-top: 4px solid $brand; font-size: 1.5rem; line-height: 1.1; }
+  a { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; padding-block: 1rem; @include hover { color: $ink; .logo { translate: 4px 0; } } }
+  .logo { min-height: 3.5rem; transition: translate .35s $ease-out; }
+  li li + li { border-top: 1px solid $line; }
+
+  @include from($bp-md) { grid-template-columns: 1fr 1fr; }
+  @include from($bp-lg) {
+    grid-template-columns: repeat(4, 1fr);
+    h3 { min-height: 4.25rem; }
+    a { grid-template-columns: 1fr; gap: .75rem; padding-block: 1.5rem; }
+    .logo { min-height: 4rem; }
+  }
+}
+
+// B: directory. Two even columns of five, logo then who it's for
+.brand-list {
+  border-top: 2px solid $ink;
+
+  li { border-bottom: 1px solid $line; }
+  a {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    height: 100%;
+    min-height: 6.5rem;
+    padding-block: 1rem;
+    transition: background-color .3s $ease-out;
+    @include hover { background: $card; color: $ink; svg { translate: 4px -4px; } }
+  }
+
+  @include from($bp-md) { a { grid-template-columns: 13rem 1fr auto; gap: 1.5rem; padding-inline: 1rem; } }
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    column-gap: 3rem;
+    border-top: 0;
+    li:nth-child(5n + 1) { border-top: 2px solid $ink; }
+    a { grid-template-columns: 12rem 1fr auto; min-height: 7.5rem; }
+  }
+}
+
+// C: switcher. Pick a field, see its brands large. An accordion on phones and tablets
+.brand-tabs {
+  border-top: 1px solid $line;
+
+  > li { border-bottom: 1px solid $line; }
+  h3 { margin: 0; }
+  button {
+    width: 100%;
+    padding: 1.125rem 0;
+    border: 0;
+    background: none;
+    font: 800 clamp(1.625rem, 3vw + .5rem, 3rem)/1.02 $font-display;
+    letter-spacing: -0.035em;
+    text-align: left;
+    color: rgba($ink, .62);
+    cursor: pointer;
+    transition: color .3s $ease-out;
+    @include hover { color: $ink; }
+    &[aria-expanded="true"] { color: $ink; }
+  }
+
+  &__panel {
+    display: none;
+    gap: .75rem;
+    padding-bottom: 1.25rem;
+    &.is-open { display: grid; }
+    li { display: grid; }
+    a {
+      position: relative;
+      display: grid;
+      gap: .75rem;
+      align-content: space-between;
+      padding: 1.25rem;
+      border-radius: $r;
+      background: $card;
+      box-shadow: inset 0 0 0 1px $line;
+      @include hover { color: $ink; box-shadow: inset 0 0 0 1px rgba($ink, .35); svg { translate: 4px -4px; } }
+    }
+    .logo { min-height: 4rem; padding-right: 2rem; }
+    .logo img { width: calc(var(--w) * 1.15); }
+    svg { position: absolute; top: 1.25rem; right: 1.25rem; }
+  }
+
+  @include from($bp-md) { &__panel { grid-template-columns: 1fr 1fr; } }
+  @include from($bp-lg) {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    grid-template-rows: repeat(4, 1fr);
+    column-gap: 4rem;
+    border: 0;
+
+    > li { display: contents; }
+    h3 { grid-column: 1; display: grid; border-top: 1px solid $line; }
+
+    // every panel shares one spot, so the section never changes height
+    &__panel {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      display: grid;
+      gap: 1rem;
+      min-height: 27rem;
+      padding: 0;
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 12px;
+      &.is-open { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .35s $ease-out, translate .45s $ease-out; }
+      &[data-count="1"] { grid-template-columns: 1fr; }
+      &[data-count="2"] { grid-template-columns: 1fr; }
+      &[data-count="3"] li:first-child { grid-column: 1 / -1; }
+      a { padding: 1.75rem; }
+      .logo img { width: calc(var(--w) * 1.4); }
+      // fewer brands, bigger logos, so the panel never looks empty
+      &[data-count="2"] .logo img { width: calc(var(--w) * 1.9); }
+      &[data-count="1"] .logo img { width: calc(var(--w) * 2.75); }
+      &[data-count="1"] .who { font-size: 1.25rem; }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.compass-art { overflow: visible; }
+.compass-art [data-for] { display: none; }
+@each $v in a, b, c, d {
+  .doors[data-compass="#{$v}"] .compass-art [data-for="#{$v}"] { display: inline; }
+}
+
+// The logo's navy would disappear against the navy section above, so A, B and C sit fully inside this one
+.doors:not([data-compass="d"]) .compass-art {
+  top: 1.25rem;
+  right: calc(var(--d) * -.5);
+  @include from($bp-md) {
+    --d: clamp(20rem, 42vw, 39rem);
+    top: calc(var(--d) * .1);
+    right: max(var(--d) * -.3, 50% - 61rem);
+  }
+}
+// On phones the lower spike reaches toward this line, so it breaks a little earlier
+.doors:not([data-compass="d"]) p {
+  max-width: 15rem;
+  @include from($bp-sm) { max-width: 32rem; }
+}

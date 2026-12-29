@@ -16,7 +16,7 @@
   }
 }
 
-// ---- Brands: a row per field (same names and order as the hero), its brands beside it ----
+// ---- Brands: a directory, two even columns of five on desktop ----
 .sites {
   padding-block: 2rem 4.5rem;
 
@@ -34,22 +34,39 @@
   }
 }
 
-.brand-fields {
-  border-bottom: 1px solid $line;
+.brand-list {
+  border-top: 2px solid $ink;
 
-  > li { display: grid; gap: .5rem; padding-block: 1.5rem; border-top: 1px solid $line; }
-  h3 { margin: 0; font-size: 1.5rem; line-height: 1.1; }
-  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem .75rem; }
-  a { display: block; color: $muted; text-decoration: none; @include hover { color: $ink; img { translate: 0 -4px; } } }
-  // the logo files have empty space around the art, so pull them to the left edge
-  img { display: block; width: 100%; max-width: 11rem; margin: 0 0 .5rem -.5rem; transition: translate .35s $ease-out; }
-  span { display: block; font-size: 1rem; line-height: 1.35; }
+  li { border-bottom: 1px solid $line; }
+  // --w is set per logo in the HTML so they all look about the same size
+  .logo { display: flex; align-items: center; }
+  .logo img { display: block; width: var(--w); max-width: 100%; height: auto; }
+  .who { line-height: 1.35; }
+  svg { width: 1.5rem; color: $ink; transition: translate .35s $ease-spring; }
+  a {
+    display: grid;
+    color: $muted;
+    text-decoration: none;
+    grid-template-columns: 8.5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    height: 100%;
+    min-height: 6.5rem;
+    padding-block: 1rem;
+    transition: background-color .3s $ease-out;
+    @include hover { background: $card; color: $ink; svg { translate: 4px -4px; } }
+  }
 
-  @include from($bp-md) { ul { grid-template-columns: repeat(3, 1fr); } }
+  @include from($bp-md) { a { grid-template-columns: 13rem 1fr auto; gap: 1.5rem; padding-inline: 1rem; } }
   @include from($bp-lg) {
-    > li { grid-template-columns: 1fr 3.4fr; gap: 2rem; padding-block: 2rem; }
-    h3 { padding-top: 1.25rem; font-size: 1.75rem; }
-    ul { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    column-gap: 3rem;
+    border-top: 0;
+    li:nth-child(5n + 1) { border-top: 2px solid $ink; }
+    a { grid-template-columns: 12rem 1fr auto; min-height: 7.5rem; }
   }
 }
 
@@ -120,13 +137,18 @@
 // ---- Contact: two large panels, call or write ----
 .doors {
   position: relative;
-  overflow-x: clip; // cuts the compass at the screen edge, but lets it rise over the section above
+  overflow-x: clip; // cuts the compass at the screen edge
 
   .container { position: relative; z-index: 1; }
 
   // Narrow enough to break into two lines, clear of the compass
   h2 { max-width: 5.5em; font-size: clamp(2.75rem, 8vw, 7rem); line-height: .92; letter-spacing: -0.05em; }
-  p { max-width: 32rem; font-size: 1.25rem; color: $muted; }
+  p {
+    max-width: 15rem; // on phones the lower spike reaches toward this line, so it breaks early
+    font-size: 1.25rem;
+    color: $muted;
+    @include from($bp-sm) { max-width: 32rem; }
+  }
 
   &__pair {
     display: grid;
@@ -158,25 +180,27 @@
   }
 }
 
-// ---- Contact compass: top right, hanging off the edge ----
+// ---- Contact compass: the logo's rings and spikes with a live needle, hanging off the right edge ----
+// It stays inside this section, because the navy would disappear against the navy section above.
 .compass-art {
   position: absolute;
   z-index: 0;
   max-width: none;
   pointer-events: none;
   --d: clamp(10rem, 50vw, 13rem);
-  top: calc(var(--d) * -.3);
-  right: calc(var(--d) * -.38);
+  top: 1.25rem;
+  right: calc(var(--d) * -.5);
   width: var(--d);
   height: var(--d);
+  overflow: visible; // the spikes reach past the drawing's box
 
-  &__dial, &__needle { transform-origin: 300px 300px; }
+  &__needle { transform-origin: 300px 300px; }
   &__needle { transform: rotate(-120deg); }
 
   @include from($bp-md) {
-    --d: clamp(20rem, 45vw, 41rem);
-    top: calc(var(--d) * -.1);
+    --d: clamp(20rem, 42vw, 39rem);
+    top: calc(var(--d) * .1);
     // hangs off the edge, until the screen is wide enough to stay near the panels
-    right: max(var(--d) * -.32, 50% - 62rem);
+    right: max(var(--d) * -.3, 50% - 61rem);
   }
 }

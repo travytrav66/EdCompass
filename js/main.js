@@ -62,7 +62,6 @@
   var compass = document.querySelector('.compass-art');
   if (compass && !reduceMotion && 'IntersectionObserver' in window) {
     var needle = compass.querySelector('.compass-art__needle');
-    var dial = compass.querySelector('.compass-art__dial');
     var angle = -120, target = -120, speed = 0; // -120 matches the resting angle in the SCSS
     var pointer = null, visible = false, running = false, last = 0;
 
@@ -73,7 +72,6 @@
       speed += ((target - angle) * 60 - speed * 7) * dt;
       angle += speed * dt;
       needle.style.transform = 'rotate(' + angle + 'deg)';
-      dial.style.transform = 'rotate(' + angle * 0.12 + 'deg)'; // the dial drifts the same way
       running = visible && (Math.abs(speed) > 0.02 || Math.abs(target - angle) > 0.02);
       if (running) requestAnimationFrame(tick);
     };

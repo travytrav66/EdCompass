@@ -1,0 +1,95 @@
+.site-footer[hidden] { display: none; }
+
+// Shared bottom row
+.foot__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.25rem;
+  font-size: .9375rem;
+  padding-block: 1.25rem 1.75rem;
+  border-top: 1px solid rgba($paper, .15);
+  p { margin: 0; }
+}
+.foot__top {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  margin-left: auto;
+  svg { width: 1.125rem; transition: translate .35s $ease-spring; }
+  @include hover { svg { translate: 0 -4px; } }
+}
+
+// A: directory. Every brand by name, plus the company links
+.foot-dir {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 1.5rem;
+  padding-block: 4rem 3rem;
+
+  &__brand, &__brands { grid-column: 1 / -1; }
+  &__brand img { width: 150px; margin-bottom: 1rem; }
+  &__brand p { max-width: 20rem; margin: 0; }
+  h2 { margin: 0 0 .75rem; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; color: $brand; }
+  address { font-style: normal; }
+  ul { display: grid; gap: .25rem; }
+  li a { display: inline-block; padding-block: .25rem; }
+
+  &__brands ul { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  &__phone { display: table; margin-block: .25rem .375rem; }
+
+  @include from($bp-lg) {
+    grid-template-columns: 1.3fr 2.2fr .8fr 1.2fr;
+    gap: 3rem;
+    padding-block: 5.5rem 4rem;
+    &__brand, &__brands { grid-column: auto; }
+    &__brands ul { grid-template-rows: repeat(5, auto); grid-auto-flow: column; }
+  }
+}
+
+// B: closing line. Ends the page on the hero's words
+.foot-line {
+  padding-block: 4rem 2.5rem;
+
+  &__big {
+    margin: 0 0 3rem;
+    font-family: $font-display;
+    font-size: clamp(2.75rem, 8.5vw, 7.5rem);
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -0.05em;
+    color: $paper;
+    em { font-style: normal; color: $brand; }
+    @include from($bp-sm) { span { display: block; } }
+  }
+  &__row { display: grid; gap: 1.75rem; }
+  img { width: 150px; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+  li a { display: inline-block; padding-block: .25rem; font-family: $font-display; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  address { font-style: normal; }
+
+  @include from($bp-md) {
+    padding-block: 6rem 3rem;
+    &__big { margin-bottom: 4.5rem; }
+    &__row { grid-template-columns: auto 1fr auto; align-items: center; gap: 2.5rem; }
+    address { text-align: right; }
+  }
+}
+
+// C: slim bar. The contact section above already has the phone and message links
+.foot-bar {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  img { width: 130px; }
+  ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  li a { display: inline-block; padding-block: .25rem; font-weight: 600; font-size: 1.0625rem; }
+  p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+
+  @include from($bp-lg) {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 3rem;
+    p { text-align: right; }
+  }
+}
