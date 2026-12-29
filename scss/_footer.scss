@@ -1,0 +1,63 @@
+.site-footer {
+  background: $ink;
+  color: rgba($paper, .7);
+  font-size: 1rem;
+  overflow: hidden;
+
+  a {
+    color: rgba($paper, .9);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size .4s $ease-out, color .2s;
+    @include hover { color: $brand; background-size: 100% 1px; }
+  }
+
+  &__top {
+    display: grid;
+    gap: 2rem;
+    padding-block: 4rem 2.5rem;
+  }
+
+  &__brand img { width: 150px; margin-bottom: 1rem; }
+  &__brand p { max-width: 22rem; margin: 0; }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.75rem;
+    a { display: inline-block; padding-block: .25rem; font-family: $font-display; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  }
+
+  &__contact { font-style: normal; }
+  &__phone {
+    display: table;
+    margin-bottom: .5rem;
+    font-family: $font-display;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid rgba($paper, .15);
+    font-size: .875rem;
+
+    p { margin: 0; }
+  }
+
+  @include from($bp-md) {
+    &__top { grid-template-columns: 1fr auto; align-items: end; }
+    &__contact { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
+    &__phone { margin-left: auto; font-size: 2.25rem; }
+  }
+
+  @include from($bp-lg) {
+    &__top { padding-block: 6rem 3.5rem; }
+  }
+}

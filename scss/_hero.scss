@@ -1,0 +1,84 @@
+.hero {
+  padding-block: 2rem 4rem;
+
+  &__head { display: grid; gap: 1rem; margin-bottom: 2rem; }
+
+  &__eyebrow {
+    margin: 0 0 .75rem;
+    font-family: $font-display;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: $brand-ink;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    line-height: .95;
+    letter-spacing: -0.05em;
+    em { color: $brand-deep; }
+
+    // Always two lines once there is room; phones wrap on their own
+    @include from($bp-sm) { span { display: block; white-space: nowrap; } }
+  }
+
+  &__lede { max-width: 30rem; margin: 0; font-size: 1.125rem; color: $muted; }
+
+  @include from($bp-lg) {
+    padding-block: 2.5rem 6rem;
+    &__head { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 3rem; margin-bottom: 2.5rem; }
+  }
+}
+
+// ---- One photo panel per field, with a link for each profession ----
+.fields {
+  &__panels { display: grid; gap: .75rem; }
+
+  &__panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: $r;
+    background: $ink;
+    color: $paper;
+
+    // Phones: photo on top, links under it. Larger screens put the links over the photo.
+    > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 1.25rem;
+    h2 { margin-bottom: .5rem; font-size: 1.75rem; line-height: 1; }
+    a { display: block; padding-block: .3125rem; color: $paper; text-decoration-color: rgba($paper, .45); @include hover { color: $brand; } }
+  }
+
+  @include from($bp-md) {
+    &__panels { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    &__panel {
+      display: flex;
+      align-items: flex-end;
+      min-height: 28rem;
+      > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+      // keeps the text readable over any photo
+      &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba($ink, .96) 25%, rgba($ink, .75) 52%, rgba($ink, 0) 80%); }
+    }
+  }
+
+  @include from($bp-lg) {
+    &__panels { display: flex; }
+    &__panel {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 33rem;
+      transition: flex-grow .7s $ease-out;
+      @include hover { flex-grow: 1.45; }
+      &:focus-within { flex-grow: 1.45; }
+    }
+    &__text { padding: 1.5rem; h2 { min-height: 2em; display: flex; align-items: flex-end; } ul { min-height: 11.5rem; } }
+  }
+}
+
